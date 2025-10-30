@@ -2,3 +2,35 @@ spring:
   application:
     name: spring-batch-demo
 
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://192.168.50.108:3306/job_batch?characterEncoding=UTF-8&serverTimezone=Asia/Seoul
+    username: 'admin'
+    password: 'fpahsk26#'
+    jpa:
+      show-sql: false #true
+      generate-ddl: false #false
+      hibernate:
+        ddl-auto: none #update #create #none
+      #      naming:                                                                                    # ??? ?? (???? ??)
+      #        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl    # ??? ?? (???? ??)
+      #        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl   # ??? ??
+      defer-datasource-initialization: true
+      properties:
+        hibernate:
+          format_sql: true
+          dialect: org.hibernate.dialect.MariaDBDialect
+          generate_statistics: false #true
+
+  batch:
+    jdbc:
+      initialize-schema: always #always, embedded, never
+    job:
+      enable: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.batch: INFO
+    org.springframework.transaction: INFO
+    com.demo.sample: DEBUG
