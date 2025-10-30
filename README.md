@@ -1,7 +1,7 @@
 # Spring Batch
 
 ### 주요기능
-Spring Batch 샘플이고 Shedlock 으로 중복실행방지
+Spring Batch 샘플이고 Shedlock 으로 중복실행방지 (이중화 구성으로 띄울 경우 대비)
 
 * application 프로퍼티의 batch.jdbc.initialize-schema=always 값으로 기본 테이블 자동 생성
 * shedlock 테이블 생성
